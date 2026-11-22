@@ -179,8 +179,9 @@
 * All IR sent here have 0000 0000 xxxx xxxx
 
  st=59 rt='nop'						ot2
-	cond='ir76' value=0 nst=60
-*	cond='ir76' value=8 nst=RST
+*	cond='ir76' value=0 nst=60
+	cond='ir76' value=2 nst=92
+	nst=60
  st=60 halt
 
 ***********************************************
@@ -240,6 +241,55 @@
  st=91 rt='[T4] -> PC'					ot4 wac=1 wn=3
 ** no need to write to dst, jump to next instruction directly
 	nst=0
-	
+
+
+*************************
+* CONDITIONAL BRANCHES  *
+*************************
+
+* Distinguish RTS from branch instructions
+ st=92 rt='nop' ot2
+    cond='ir5' value=1 nst=93
+    cond='ir4' value=1 nst=93
+    cond='ir3' value=1 nst=93
+    cond='ir2' value=1 nst=93
+    cond='ir1' value=1 nst=93
+    cond='ir0' value=1 nst=93
+    nst=106
+
+* Check branch condition
+ st=93 rt='nop' ot2
+    cond='ibrch' value=1 nst=96
+    nst=94
+
+* Branch not taken: skip offset
+ st=94 rt='[PC]+1 -> q' rac=1 rn=3 ib p1 oadder
+ st=95 rt='[q] -> PC' oq wac=1 wn=3
+    nst=0
+
+* Branch taken: read offset
+ st=96 rt='[PC] -> MAR' rac=1 rn=3 imar
+ st=97 rt='[[MAR]] -> MDR' read
+ st=98 rt='[MDR] -> T2' omdr it2
+
+* PC points to the instruction after the offset
+ st=99 rt='[PC]+1 -> q' rac=1 rn=3 ib p1 oadder
+ st=100 rt='[q] -> PC, T1' oq wac=1 wn=3 it1
+
+* Add signed offset to updated PC
+ st=101 rt='[T1]+[T2] -> q' oa ot2 ib oadder
+ st=102 rt='[q] -> PC' oq wac=1 wn=3
+    nst=0
+
+*************************
+*          RTS          *
+*************************
+ st=106 rt='[SP] -> MAR'          rac=1 rn=2 imar
+ st=107 rt='[[MAR]] -> MDR'       read
+ st=108 rt='[MDR] -> PC'          omdr wac=1 wn=3
+ st=109 rt='[SP] + 1 -> q'        rac=1 rn=2 ib p1 oadder
+ st=110 rt='[q] -> SP'            oq wac=1 wn=2
+    nst=0	
+
 
 * end of file, put here to prevent issues with the program incorrectly skipping the last line
