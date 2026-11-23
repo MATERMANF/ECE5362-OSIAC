@@ -1,6 +1,6 @@
 * ECE 5362
 * Machine Problem 3
-* Nathan Fullerton
+* Nathan Fullerton & Mariam Ramadan
 
 ***********************************
 * Important layout considerations *
@@ -259,6 +259,7 @@
 
 * Check branch condition
  st=93 rt='nop' ot2
+    cond='ir5' value=1 nst=103    
     cond='ibrch' value=1 nst=96
     nst=94
 
@@ -280,6 +281,9 @@
  st=101 rt='[T1]+[T2] -> q' oa ot2 ib oadder
  st=102 rt='[q] -> PC' oq wac=1 wn=3
     nst=0
+ st=103 rt='nop' ot2
+    cond='ibrch' value=0 nst=96
+    nst=94
 
 *************************
 *          RTS          *
