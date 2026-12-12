@@ -302,16 +302,18 @@
 *************************
  st=115 rt='[T5] -> T1'			ot5 it1
  st=116 rt='[T1] - 1 -> q'		oa comp oadder
- st=117 rt='[q] -> T5, 0 - [q] -> q'	oq it5 ib comp oadder
+ st=117 rt='[q] -> T5'			oq it5
+
+* If decremented value != -1, offset PC
+ st=118 rt='[pc] -> mar, [pc] + 1 -> [q]'	rac=1 rn=3 imar ib p1 oadder
+ st=119 rt='[[mar]]->mdr, [q]->T1, PC'		read oq it1 wac=1 wn=3
+ st=120 rt='0-[T5] -> q'  					ot5 ib comp oadder
+ st=121 rt='test(q)'						oq
 * Assert opposite of decremented value, use busz to determine if T5 was -1
 *	If so, jump to single operand return
- st=118 rt='test(q)'			oq
 	cond='busz' value=1 nst=55
-* If decremented value != -1, offset PC
- st=119 rt='[pc] -> mar, [pc] + 1 -> [q]'	rac=1 rn=3 imar ib p1 oadder
- st=120 rt='[[mar]]->mdr, [q]->T1, PC'		read oq it1 wac=1 wn=3
- st=121 rt='[mdr] + [T1] -> q'			omdr oa ib oadder
- st=122 rt='[q] -> pc'					oq wac=1 wn=3
+ st=122 rt='[mdr] + [T1] -> q'			omdr oa ib oadder
+ st=123 rt='[q] -> pc'					oq wac=1 wn=3
 * jump to single operand return
 	nst=55
 
