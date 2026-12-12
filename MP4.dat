@@ -181,8 +181,8 @@
 * All IR sent here have 0000 0000 xxxx xxxx
 
  st=59 rt='nop'						ot2
-*	cond='ir76' value=0 nst=60
 	cond='ir76' value=2 nst=92
+	cond='ir5' value=1 nst=125
 	nst=60
  st=60 halt
 
@@ -314,5 +314,53 @@
  st=122 rt='[q] -> pc'					oq wac=1 wn=3
 * jump to single operand return
 	nst=55
+
+*************************
+*         SC/CC         *
+*************************
+ st=125 rt='nop SS/CC'	ot1
+* if operation is set, go to 130, else stay for clear
+	cond='ir4' value=1 nst=130
+*** Clear Bits Logic
+	cond='ir3' value=1 nst=126
+	cond='ir2' value=1 nst=127
+	cond='ir1' value=1 nst=128
+	cond='ir0' value=1 nst=129
+	nst=0
+ st=126 rt='clr c'	CLRC
+	cond='ir2' value=1 nst=127
+	cond='ir1' value=1 nst=128
+	cond='ir0' value=1 nst=129
+	nst=0
+ st=127 rt='clr v'	CLRV
+	cond='ir1' value=1 nst=128
+	cond='ir0' value=1 nst=129
+	nst=0
+ st=128 rt='clr z'	CLRZ
+	cond='ir0' value=1 nst=129
+	nst=0
+ st=129 rt='clr n'	CLRN
+	nst=0
+*** Set Bits logic
+ st=130 rt='nop'	ot1
+	cond='ir3' value=1 nst=131
+	cond='ir2' value=1 nst=132
+	cond='ir1' value=1 nst=133
+	cond='ir0' value=1 nst=134
+	nst=0
+ st=131 rt='set c'	SETC
+ 	cond='ir2' value=1 nst=132
+	cond='ir1' value=1 nst=133
+	cond='ir0' value=1 nst=134
+	nst=0
+ st=132 rt='set v'	SETV
+ 	cond='ir1' value=1 nst=133
+	cond='ir0' value=1 nst=134
+	nst=0
+ st=133 rt='set z'	SETZ
+ 	cond='ir0' value=1 nst=134
+	nst=0
+ st=134 rt='set n'	SETN
+	nst=0
 
 * end of file, put here to prevent issues with the program incorrectly skipping the last line
