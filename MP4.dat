@@ -318,7 +318,7 @@
 *************************
 *         SC/CC         *
 *************************
- st=125 rt='nop SS/CC'	ot1
+ st=125 rt='nop SS/CC'	comp oadder
 * if operation is set, go to 130, else stay for clear
 	cond='ir4' value=1 nst=130
 *** Clear Bits Logic
@@ -336,13 +336,13 @@
 	cond='ir1' value=1 nst=128
 	cond='ir0' value=1 nst=129
 	nst=0
- st=128 rt='clr z'	NEWZ
+ st=128 rt='clr z'	oq NEWZ
 	cond='ir0' value=1 nst=129
 	nst=0
  st=129 rt='clr n'	NEWN
 	nst=0
 *** Set Bits logic
- st=130 rt='-1 -> q'	comp oadder
+ st=130 rt='nop'	ot1
 	cond='ir3' value=1 nst=131
 	cond='ir2' value=1 nst=132
 	cond='ir1' value=1 nst=133
