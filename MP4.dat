@@ -309,7 +309,7 @@
 	cond='busz' value=1 nst=55
 * If decremented value != -1, offset PC
  st=119 rt='[pc] -> mar, [pc] + 1 -> [q]'	rac=1 rn=3 imar ib p1 oadder
- st=120 rt='[[mar]]->mdr, [q]->T1'		read oq it1
+ st=120 rt='[[mar]]->mdr, [q]->T1, PC'		read oq it1 wac=1 wn=3
  st=121 rt='[mdr] + [T1] -> q'			omdr oa ib oadder
  st=122 rt='[q] -> pc'					oq wac=1 wn=3
 * jump to single operand return
@@ -336,13 +336,13 @@
 	cond='ir1' value=1 nst=128
 	cond='ir0' value=1 nst=129
 	nst=0
- st=128 rt='clr z'	CLRZ
+ st=128 rt='clr z'	NEWZ
 	cond='ir0' value=1 nst=129
 	nst=0
- st=129 rt='clr n'	CLRN
+ st=129 rt='clr n'	NEWN
 	nst=0
 *** Set Bits logic
- st=130 rt='nop'	ot1
+ st=130 rt='-1 -> q'	comp oadder
 	cond='ir3' value=1 nst=131
 	cond='ir2' value=1 nst=132
 	cond='ir1' value=1 nst=133
@@ -357,10 +357,10 @@
  	cond='ir1' value=1 nst=133
 	cond='ir0' value=1 nst=134
 	nst=0
- st=133 rt='set z'	SETZ
+ st=133 rt='set z'	NEWZ
  	cond='ir0' value=1 nst=134
 	nst=0
- st=134 rt='set n'	SETN
+ st=134 rt='set n'	oq, NEWN
 	nst=0
 
 * end of file, put here to prevent issues with the program incorrectly skipping the last line
