@@ -1,5 +1,5 @@
 * ECE 5362
-* Machine Problem 3
+* Machine Problem 4
 * Nathan Fullerton & Mariam Ramadan
 
 ***********************************
@@ -405,7 +405,7 @@
 *************************
 *          JMP          *
 *************************
- st=145 rt='[T5]->PC'			ot5 wac=1 wn=3
+ st=145 rt='[T4]->PC'			ot4 wac=1 wn=3
 	nst=0
 
 *************************
@@ -417,7 +417,7 @@
 *************************
 *          MOV          *
 *************************
- st=150 rt='[T3]->T5'			ot3 it1 CLRC CLRV NEWN NEWZ
+ st=150 rt='[T3]->T5'			ot3 it5 CLRC CLRV NEWN NEWZ
 	nst=50
 
 *************************
