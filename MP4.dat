@@ -129,19 +129,35 @@
 	cond='ir1512' value=1 nst=77
 *	Sub
 	cond='ir1512' value=2 nst=80
+*	MOVE
+	cond='ir1512' value=3 nst=150
 *	Exg
 	cond='ir1512' value=4 nst=70
+*	Or
+	cond='ir1512' value=5 nst=151
+*	And
+	cond='ir1512' value=6 nst=152
 
  st=47 rt='NOP'				ot2
 * Place IR conditional jumps for single operand
 *	DBRA (special)
 	cond='ir118' value=10 nst=115
+*	CLR
+	cond='ir118' value=1 nst=138
 *	INC
 	cond='ir118' value=2 nst=84
+*	DEC
+	cond='ir118' value=3 nst=139
 *	Neg
 	cond='ir118' value=4 nst=75
+*	COMP
+	cond='ir118' value=5 nst=143
+*	JMP
+	cond='ir118' value=6 nst=145
 *	JSR
 	cond='ir118' value=7 nst=86
+*	TST
+	cond='ir118' value=8 nst=146
 
 *******************************************
 *          Write T3 back to SRC           *
@@ -364,5 +380,61 @@
 	nst=0
  st=134 rt='set n'	oq, NEWN
 	nst=0
+
+*************************
+*          CLR          *
+*************************
+ st=138 rt='0 -> [T5]'			it5 NEWN NEWZ NEWV NEWC
+	nst=55
+
+*************************
+*          DEC          *
+*************************
+ st=139 rt='[T5] -> T1'			ot5 it1
+ st=140 rt='[T1]-1 -> q'		oa comp oadder NEWC NEWV
+ st=141 rt='[q] -> T5'			oq it5 NEWN NEWZ
+	nst=55
+
+*************************
+*         COMP          *
+*************************
+ st=143 rt='0-[T5]->q'			ot5 ib comp oadder CLRV CLRC
+ st=144 rt='[q]->T5'			oq it5 NEWN NEWZ
+	nst=55
+
+*************************
+*          JMP          *
+*************************
+ st=145 rt='[T5]->PC'			ot5 wac=1 wn=3
+	nst=0
+
+*************************
+*          TST          *
+*************************
+ st=146 rt='[T5]-0'				ot5 CLRC CLRV NEWZ NEWN
+	nst=0
+
+*************************
+*          MOV          *
+*************************
+ st=150 rt='[T3]->T5'			ot3 it1 CLRC CLRV NEWN NEWZ
+	nst=50
+
+*************************
+*          OR          *
+*************************
+ st=151 rt='[T5] | [T3] -> T5'	ot5 ot3 it5 NEWN NEWZ CLRC CLRV
+	nst=50
+
+*************************
+*          AND          *
+*************************
+* Not directly possible, must invert, use or, then invert again
+ st=152 rt='0 - [T3] -> q'		ot3 ib comp oadder
+ st=153 rt='[q]->T1'			oq it1
+ st=154 rt='0 - [T5] -> q'		ot5 ib comp oadder
+ st=155 rt='0-([T1]|[q])->q'	ot1 oq ib comp oadder
+ st=156 rt='[q]->T5'			oq it5 NEWZ NEWN CLRC CLRV
+	nst=50
 
 * end of file, put here to prevent issues with the program incorrectly skipping the last line
